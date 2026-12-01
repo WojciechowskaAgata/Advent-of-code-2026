@@ -1,6 +1,6 @@
 #DAY 1 - ADVENT OF CODE 2026
 list_day1 = []
-with open("dane1.txt") as file:
+with open("day1.txt") as file:
     lines = file.readlines();
 for element in lines:
     list_day1.append(int(element.strip()))
@@ -13,7 +13,7 @@ for i in range(len(list_day1)):
     else:
         dictionary[list_day1[i]] += 1
 
-######## 3 największe
+######## 3 most common
 dictionary_copy = dictionary.copy()
 top3_keys = []
 
@@ -31,12 +31,12 @@ for i in range(3):
         del dictionary_copy[max_key]
 #print(top3_keys)
 
-iloczyn = 1
+multiply = 1
 for i in range(len(top3_keys)):
-    iloczyn *= top3_keys[i]
-print("First half:",iloczyn)
+    multiply *= top3_keys[i]
+print("First half:",multiply)
 
-#### 3 najmniejsze
+#### 3 least common
 dictionary_copy2 = dictionary.copy()
 min3_keys = []
 
@@ -54,7 +54,7 @@ for i in range(3):
         del dictionary_copy2[min_key]
 #print(min3_keys)
 
-iloczyn2 = 1
+multiply2 = 1
 for i in range(len(min3_keys)):
-    iloczyn2 *= min3_keys[i]
-print("Second half:",iloczyn2)
+    multiply2 *= min3_keys[i]
+print("Second half:",multiply2)
